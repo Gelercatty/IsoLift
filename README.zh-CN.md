@@ -28,7 +28,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-从 Hugging Face 的 IsoLift 模型仓库下载 `isolift.safetensors`，放在两个推理脚本旁边。用 [SHA256SUMS](SHA256SUMS) 核对文件。这个约 8.29 GB 的文件已经包含 RGB 编码器、Transformer、两套几何解码器和潜变量统计，之后可离线推理。
+从 [Hugging Face](https://huggingface.co/GelerCAT/IsoLift) 下载 [`isolift.safetensors`](https://huggingface.co/GelerCAT/IsoLift/resolve/main/isolift.safetensors)，放在两个推理脚本旁边。用 [SHA256SUMS](SHA256SUMS) 核对文件。这个约 8.29 GB 的文件已经包含 RGB 编码器、Transformer、两套几何解码器和潜变量统计，之后可离线推理。
 
 ## 单张与跑批
 

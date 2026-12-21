@@ -30,7 +30,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Download **isolift.safetensors** from the IsoLift Hugging Face model repository and place it beside the two scripts. Check the file against [SHA256SUMS](SHA256SUMS). The single 8.29 GB file includes the RGB encoder, transformer, both decoders and all latent statistics. Inference runs offline.
+Download [**isolift.safetensors**](https://huggingface.co/GelerCAT/IsoLift/resolve/main/isolift.safetensors) from [Hugging Face](https://huggingface.co/GelerCAT/IsoLift) and place it beside the two scripts. Check the file against [SHA256SUMS](SHA256SUMS). The single 8.29 GB file includes the RGB encoder, transformer, both decoders and all latent statistics. Inference runs offline.
 
 Use a 512 × 512 RGBA PNG with transparent padding. Replace `sprites/` with a file or folder and choose one command.
 
