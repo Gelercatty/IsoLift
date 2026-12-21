@@ -1,6 +1,8 @@
 # IsoLift
 
-[English](README.md) · [生产管线](#生产管线) · [模型架构](#模型架构) · [显存和数值验证](docs/validation.md)
+[English](README.md) · [试玩《双岛点灯人》](https://gelercatty.github.io/IsoLift/) · [生产管线](#生产管线) · [模型架构](#模型架构) · [显存和数值验证](docs/validation.md)
+
+[![IsoLift · 夜色中，四盏路灯照亮双岛上的小径。](docs/teaser.png)](https://gelercatty.github.io/IsoLift/)
 
 IsoLift 从单张等距视角 RGBA 精灵图预测可见表面的相机空间法线和相对高度。渲染器可以保留原画的颜色、透明度和像素位置，在运行时调整光照。
 

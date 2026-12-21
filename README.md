@@ -2,7 +2,9 @@
 
 **Lifting Hand-Drawn Isometric Sprites into Relightable Game Assets**
 
-[中文说明](README.zh-CN.md) · [Production pipeline](#production-pipeline) · [Model architecture](#model-architecture) · [Memory tests](docs/validation.md)
+[中文说明](README.zh-CN.md) · [Play Lamplighter](https://gelercatty.github.io/IsoLift/?lang=en) · [Production pipeline](#production-pipeline) · [Model architecture](#model-architecture) · [Memory tests](docs/validation.md)
+
+[![IsoLift — Four lanterns light the paths across two islands at night.](docs/teaser.png)](https://gelercatty.github.io/IsoLift/?lang=en)
 
 IsoLift takes a transparent sprite and predicts a shading normal and a height for each visible pixel in a single forward pass. A renderer can reuse this geometry to change the lighting while keeping the original artwork aligned with the pixel grid.
 
