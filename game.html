@@ -56181,6 +56181,7 @@ function paint(){
 // For the side view, stand each image upright about its layout pivot, keeping its
 // projection exact in the original orthographic view. The actual H1 surface can
 // be orbited separately in the Relief view.
+const orbitSeconds=4.3;
 function makeShow(town=false){
  const entries=[
   ['church','红顶教堂','Chapel'],['cafe','咖啡厅','Cafe'],['lodge','外梯木屋','Lodge'],['biz01','藤蔓屋','Ivy house'],
@@ -56336,18 +56337,20 @@ function makeShow(town=false){
  }
  function render(t,w,h,g,en){
    if(en!==english){english=en;choose(0)}
-   const view=mode<0?t<3.3?0:1:mode;
+   const view=mode<0?t<orbitSeconds?0:1:mode;
    renderer.autoClear=true;renderer.render(sky,lightCam);renderer.autoClear=false;
    if(view===0){
-     const d=mode<0?smooth((t-.1)/2.75):1;
-     const sweep=mode<0?(.99*smooth((t-.13)/1.7)+.57*smooth((t-1.7)/.9)-.68*smooth((t-2.6)/.75)):.94;
+     // Stretch the original 3.3-second camera path without adding a hold.
+     const u=mode<0?t*3.3/orbitSeconds:t;
+     const d=mode<0?smooth((u-.1)/2.75):1;
+     const sweep=mode<0?(.99*smooth((u-.13)/1.7)+.57*smooth((u-1.7)/.9)-.68*smooth((u-2.6)/.75)):.94;
      const a=-sweep+rotation;
      const W=Math.max(1970,h<480?1410*w/h:1230*w/h)*(1-.08*Math.sin(d*pi));
      cameraAt(W,W*h/w,a,.5236-d*.135,mode<0?110+96*d:103);
-     lift.value=smooth((t-.43)/.95);
+     lift.value=smooth((u-.43)/.95);
      renderer.render(board,cam);actors.overrideMaterial=solid;renderer.render(actors,cam);actors.overrideMaterial=null
    }else if(view===1){
-     drawCards(mode<0?t-3.3:3,w,h,g,en)
+     drawCards(mode<0?t-orbitSeconds:3,w,h,g,en)
    }else{
      const W=Math.max(804,(h<610?1320:1140)*w/h);
      cameraAt(W,W*h/w,rotation+.74,.53,-58);renderer.render(relief,cam)
@@ -56359,7 +56362,7 @@ function makeShow(town=false){
      g.fillStyle='rgba(255,213,130,'+(.26+.24*Math.sin(t*2.2+i))+')';
      g.fillRect(x,y,i%3===0?2:1,1.8)
    }
-   if(mode<0&&Math.abs(t-3.3)<.33)fade(g,w,h,1-Math.abs(t-3.3)/.33)
+   if(mode<0&&Math.abs(t-orbitSeconds)<.33)fade(g,w,h,1-Math.abs(t-orbitSeconds)/.33)
  }
  function fade(g,w,h,t){
    g.save();g.globalAlpha=smooth(t);
@@ -56956,10 +56959,11 @@ function makeShow(town=false){
    if(t>1.6&&phase==='cinema'){
      phase='orbit';finaleText()
    }
-   if(t>4.9&&phase==='orbit'){
+   const layersAt=1.6+orbitSeconds;
+   if(t>=layersAt&&phase==='orbit'){
      phase='layers';finaleText();notes([392,523.25,659.25,987.77],.18,.05)
    }
-   if(t>=7.4&&phase==='layers'){
+   if(t>=layersAt+2.5&&phase==='layers'){
      phase='explore';$('endBox').hidden=false;$('skip').hidden=true;
      $('views').replaceChildren();
      const sync=i=>{selectedView=i;show.set(i);finaleText()};
