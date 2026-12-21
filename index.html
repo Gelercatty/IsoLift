@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IsoLift — 双岛点灯人</title>
+<meta name="theme-color" content="#faf8f1">
+<meta name="description" content="Guide the shadows into their golden rings and light four lanterns across two islands.">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./page.css">
+<script defer src="./page.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8 19 12 7 19.2Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="replayIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+</defs></svg>
+<header class="mast">
+ <div class="rim">
+  <a class="brand" href="#game"><img src="./mark.svg" width="37" height="37" alt=""><span>IsoLift · <span data-en="Lamplighter">双岛点灯人</span></span></a>
+  <nav><a href="https://github.com/Gelercatty/IsoLift" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  <div class="languages"><button type="button" id="zh" lang="zh-CN" aria-pressed="true">中文</button><span>/</span><button type="button" id="en" lang="en" aria-pressed="false">EN</button></div>
+ </div>
+</header>
+<main>
+ <section id="game" aria-label="Lamplighter">
+  <div id="scene">
+   <iframe id="islands" title="双岛点灯人" allowfullscreen></iframe>
+   <div id="cover">
+    <div class="splash">
+     <h2 data-en="Lamplighter">双岛点灯人</h2>
+     <p id="loading" role="status" data-en="Preparing the islands…">正在布置岛屿…</p>
+     <div id="fallback" hidden>
+      <p data-en="The game could not start. Check your connection and WebGL 2 support.">游戏未能启动，请检查网络和浏览器的 WebGL 2 支持。</p>
+      <button id="retry" data-en="Try again">重新加载</button>
+     </div>
+     <noscript>开启 JavaScript 即可游玩。</noscript>
+    </div>
+   </div>
+  </div>
+  <div class="rail">
+   <div class="rim">
+    <p id="mission"><span id="missionText" data-en="Turn the sun to guide each shadow into its golden ring and light all four lanterns.">转动太阳，让灯影落进金环，点亮四盏灯。</span></p>
+    <button type="button" id="tour" disabled><svg><use href="#play"/></svg><span data-en="Watch a playthrough">自动演示</span></button>
+    <button type="button" id="replay" disabled><svg><use href="#replayIcon"/></svg><span data-en="Play again">再玩一局</span></button>
+   </div>
+  </div>
+ </section>
+</main>
+</body>
+</html>
