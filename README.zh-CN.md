@@ -17,7 +17,7 @@
 
 | 输入原图 | 表面法线 | 相对高度 |
 | :---: | :---: | :---: |
-| <img src="examples/windmill.png" width="256" alt="手绘风车精灵图"> | <img src="docs/normal.png" width="256" alt="叶片、屋顶和墙面的预测法线"> | <img src="docs/height.png" width="256" alt="预测高度图，越亮的位置越高"> |
+| <img src="examples/windmill.png" width="336" alt="手绘风车精灵图"> | <img src="docs/normal.png" width="336" alt="叶片、屋顶和墙面的预测法线"> | <img src="docs/height.png" width="336" alt="预测高度图，越亮的位置越高"> |
 
 ## 快速开始
 

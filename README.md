@@ -17,7 +17,7 @@
 
 | Sprite | Normals | Height |
 | :---: | :---: | :---: |
-| <img src="examples/windmill.png" width="256" alt="Hand-drawn windmill"> | <img src="docs/normal.png" width="256" alt="Predicted normals on the blades, roof and walls"> | <img src="docs/height.png" width="256" alt="Height map with brighter pixels higher above the base"> |
+| <img src="examples/windmill.png" width="336" alt="Hand-drawn windmill"> | <img src="docs/normal.png" width="336" alt="Predicted normals on the blades, roof and walls"> | <img src="docs/height.png" width="336" alt="Height map with brighter pixels higher above the base"> |
 
 ## Quick start
 
