@@ -16,7 +16,7 @@ Run IsoLift once per sprite. At runtime, the renderer reuses the original artwor
 
 ![A windmill sprite passes through the RGB encoder and one-step transformer to predict normals, height and scale.](docs/model-architecture.png)
 
-The model predicts normals, relative height and scale in one pass. Multiplying the predicted scale ratio by the longer side of the foreground bounding box gives the height span in source pixels. [View the detailed architecture](docs/architecture.svg).
+The model predicts normals, relative height and scale in one pass. Multiplying the predicted scale ratio by the longer side of the foreground bounding box gives the height span in source pixels.
 
 ## Quick start
 
