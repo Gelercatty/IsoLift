@@ -19,6 +19,14 @@
 | :---: | :---: | :---: |
 | <img src="examples/windmill.png" width="336" alt="Hand-drawn windmill"> | <img src="docs/normal.png" width="336" alt="Predicted normals on the blades, roof and walls"> | <img src="docs/height.png" width="336" alt="Height map with brighter pixels higher above the base"> |
 
+## Camera model
+
+The **H1 weights** were trained with a fixed **orthographic camera** at **45° azimuth** and **30° elevation**. The camera looks diagonally across the ground plane, 30° down from horizontal, with vertical edges upright.
+
+**Check the artwork.** A square ground tile aligned with the world axes projects to a **2:1 diamond** (for example, 128 px wide and 64 px tall). Keep the sprite on a **512 × 512 RGBA** canvas with transparent padding. The 2:1 ratio applies only to the tile.
+
+The view is already drawn into the sprite. IsoLift takes no camera parameters and does not correct perspective. Perspective views, top-down views and other elevations, including the 35.26° of a true isometric projection, can produce unreliable normals and heights.
+
 ## Quick start
 
 ### 1. Install
@@ -116,6 +124,8 @@ results/town/inn/
 
 Both PNG previews preserve the original alpha and clamp values to the display range. For rendering, read the full predictions from **`geometry.npz`** and mask the background with `alpha`.
 
+Camera-space normals use **+X right, +Y up and +Z toward the viewer**. A flat, upward-facing surface has a normal of approximately `(0, 0.866, 0.5)` in this view. Height measures vertical displacement along the world up axis from the lowest visible point.
+
 <details>
 <summary>Array shapes, units and a NumPy example</summary>
 
@@ -155,7 +165,7 @@ IsoLift predicts normals, relative height and a scale ratio in one pass. Multipl
 
 ### Limitations
 
-IsoLift was trained on synthetic orthographic views at 30° elevation. A single view leaves hidden faces, absolute scale and painted light ambiguous. Check thin objects and partially transparent edges for artifacts.
+IsoLift was trained on synthetic sprites. A single view leaves hidden faces, absolute scale and painted light ambiguous. Check thin objects and partially transparent edges for artifacts.
 
 <details>
 <summary>Inspect the model and run tests without weights</summary>
