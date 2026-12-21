@@ -1,26 +1,29 @@
-# IsoLift
+<p align="center">
+  <a href="https://gelercatty.github.io/IsoLift/"><img src="docs/teaser.png" width="100%" alt="IsoLift · 四盏路灯照亮双岛，点击试玩《双岛点灯人》"></a>
+</p>
 
-[English](README.md) · [试玩《双岛点灯人》](https://gelercatty.github.io/IsoLift/) · [生产管线](#生产管线) · [模型架构](#模型架构) · [显存和数值验证](docs/validation.md)
+<p align="center">
+  <strong>让手绘等距精灵随游戏中的光照变化</strong>
+</p>
 
-[![IsoLift · 夜色中，四盏路灯照亮双岛上的小径。](docs/teaser.png)](https://gelercatty.github.io/IsoLift/)
+<p align="center">
+  <a href="https://gelercatty.github.io/IsoLift/"><strong>▶&nbsp;在线试玩</strong></a> ·
+  <a href="https://huggingface.co/GelerCAT/IsoLift"><strong>模型权重</strong></a> ·
+  <a href="#快速开始"><strong>快速开始</strong></a> ·
+  <a href="README.md">English</a>
+</p>
 
-IsoLift 从单张等距视角 RGBA 精灵图预测可见表面的相机空间法线和相对高度。渲染器可以保留原画的颜色、透明度和像素位置，在运行时调整光照。
+**IsoLift** 从一张等距精灵图预测表面法线和高度。每张图只需推理一次。之后在渲染器中移动路灯，或把正午切换到夜晚，光影都会随物体形状变化，无需重绘原图。
 
-## 生产管线
+| 输入原图 | 表面法线 | 相对高度 |
+| :---: | :---: | :---: |
+| <img src="examples/windmill.png" width="256" alt="手绘风车精灵图"> | <img src="docs/normal.png" width="256" alt="叶片、屋顶和墙面的预测法线"> | <img src="docs/height.png" width="256" alt="预测高度图，越亮的位置越高"> |
 
-![教堂原画和缓存贴图经过共享深度测试，写入场景 G-buffer，在正午和夜晚两种光照下渲染。](docs/production-pipeline.png)
+## 快速开始
 
-每张精灵图只需离线推理一次。运行时，渲染器复用原画和缓存的几何贴图，移动物体或改变光照都无需重新推理。
+### 1. 安装依赖
 
-## 模型架构
-
-![风车原画经过 RGB 编码器和单步 Transformer，得到法线、相对高度和尺度。](docs/model-architecture.png)
-
-模型一次前向计算就能预测法线、相对高度和尺度。将尺度头预测的比例乘以前景包围盒长边，就能得到以原图像素为单位的高度跨度。
-
-## 安装
-
-建议使用 Python 3.11 或 3.12。GPU 推理需要支持 CUDA 的 PyTorch 2.8.0。以下命令适用于 macOS 和 Linux。
+使用 **Python 3.11 或 3.12**，建议配备 **16 GB 以上系统内存**。使用显卡推理时，请安装支持 CUDA 的 PyTorch 2.8.0。以下命令适用于 Linux 和 macOS。
 
 ```bash
 git clone https://github.com/Gelercatty/IsoLift.git
@@ -30,54 +33,142 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-从 [Hugging Face](https://huggingface.co/GelerCAT/IsoLift) 下载 [`isolift.safetensors`](https://huggingface.co/GelerCAT/IsoLift/resolve/main/isolift.safetensors)，放在两个推理脚本旁边。用 [SHA256SUMS](SHA256SUMS) 核对文件。这个约 8.29 GB 的文件已经包含 RGB 编码器、Transformer、两套几何解码器和潜变量统计，之后可离线推理。
+### 2. 下载权重
 
-## 单张与跑批
+从 Hugging Face 下载 [**isolift.safetensors** · 8.29 GB](https://huggingface.co/GelerCAT/IsoLift/resolve/main/isolift.safetensors)，放在仓库根目录，与两个推理脚本同级。两个脚本共用这一份权重，下载后可离线推理。
 
-准备 **512 × 512 RGBA PNG**，留白用透明像素。将下列命令里的 `sprites/` 换成图片目录或单个 PNG 路径。
+<details>
+<summary>在终端下载并校验文件</summary>
 
 ```bash
-# 8 GB 及以上的 CUDA 显卡。根据空闲显存缓存模型层，默认每批 2 张。
-python infer_fast.py sprites/ --output results/ --batch-size 2
-
-# 4 GB 显存目标。权重按层传到显卡，默认每批 1 张。
-python infer_low_vram.py sprites/ --output results/ --batch-size 1
-
-# 纯 CPU 单图推理，也可以传入整个目录。
-python infer_low_vram.py sprites/town/inn.png --output preview/ --device cpu
+curl -fL -C - -o isolift.safetensors \
+  https://huggingface.co/GelerCAT/IsoLift/resolve/main/isolift.safetensors
+shasum -a 256 -c SHA256SUMS
 ```
 
-两个脚本都递归读取子目录，模型只加载一次，最后不足一批的图片照常处理。可以用 `--weights /path/to/isolift.safetensors` 指定权重位置。建议准备至少 16 GB 系统内存。
+权重文件包含 RGB 编码器、Transformer、两套解码器和潜变量统计。校验值见 [SHA256SUMS](SHA256SUMS)。
 
-- 用 `--skip-existing` 续跑。若三份文件都存在就跳过，不检查输入或模型是否变化。换权重或修改原图后，请换输出目录或去掉此选项。
-- 多张同时推理遇到 CUDA 显存不足时会拆小批次重试。4 GB 显卡请保持每批 1 张。实测使用 RTX 5090 限制 PyTorch 可分配显存，尚未在物理 4 GB 和 8 GB 显卡上验证。驱动、桌面和其他程序也会占用显存。
-- 文件损坏、尺寸不符、缺少 Alpha 或没有 Alpha ≥ 128 的前景时，会报告错误并继续处理其余文件。只要有失败项，最终退出码就非零。
-- 推理批量可能影响浮点结果。对照两种模式时，请在相同硬件上固定相同的批量。
+</details>
 
-## 输出
+### 3. 运行风车示例
 
-以 `sprites/` 为输入目录时，`sprites/town/inn.png` 的结果保存在 `results/town/inn/`。两张预览图 `normal.png` 和 `height.png` 保留原始 Alpha。渲染请读 `geometry.npz`，其中浮点值保留超出预览范围的预测。
+按设备选择一条命令。运行后，在 `outputs/windmill/` 查看上面的两张预览图和渲染所需的 `geometry.npz`。
+
+**速度优先 · 面向 8 GB 及以上显存的 CUDA 显卡**
+
+```bash
+python infer_fast.py examples/windmill.png
+```
+
+**低显存 · 面向 4 GB 显存的 CUDA 显卡**
+
+```bash
+python infer_low_vram.py examples/windmill.png
+```
+
+**纯 CPU**
+
+```bash
+python infer_low_vram.py examples/windmill.png --device cpu
+```
+
+> [!NOTE]
+> 4 GB 和 8 GB 是目标显存配置。实测使用 RTX 5090 限制 PyTorch 可分配显存，尚未在物理 4 GB 和 8 GB 显卡上验证。[查看显存峰值和数值验证](docs/validation.md)
+
+## 批量推理
+
+将示例路径换成自己的 **512 × 512 RGBA PNG** 或图片目录，留白处使用透明像素。两个脚本都会递归读取子目录，模型只加载一次，最后不足一批的图片也会处理。
+
+| 模式 | 默认每批张数 | 内存使用方式 |
+| --- | :---: | --- |
+| 速度优先 | 2 | 根据空闲显存缓存模型层 |
+| 低显存 | 1 | 从系统内存逐层传入显卡 |
+| CPU | 1 | 使用低显存脚本，无需 CUDA |
+
+```bash
+python infer_fast.py sprites/ --output results/ --batch-size 2 --skip-existing
+```
+
+```bash
+python infer_low_vram.py sprites/ --output results/ --skip-existing
+```
+
+<details>
+<summary>自定义权重、断点续跑与输入检查</summary>
+
+- **权重位置**　用 `--weights models/isolift.safetensors` 指定其他目录下的权重。
+- **批量大小**　4 GB 显卡请保持 `--batch-size 1`。多张同时推理遇到 CUDA 显存不足时，脚本会拆小批次重试。比较浮点结果时，请固定硬件和批量大小。
+- **断点续跑**　`--skip-existing` 会跳过三份输出都存在的图片。脚本不会检查输入或权重是否变化。更换权重或修改原图后，请换输出目录或去掉此选项。
+- **输入检查**　每张图至少要有一个 Alpha ≥ 128 的前景像素。遇到无效图片，脚本会报告错误并继续处理其余文件。只要有失败项，最终退出码就非零。
+
+</details>
+
+## 使用推理结果
+
+输出保留输入的目录结构。例如，按上面的批量命令处理 `sprites/town/inn.png` 会得到三个文件。
+
+```text
+results/town/inn/
+├── normal.png
+├── height.png
+└── geometry.npz
+```
+
+两张 PNG 预览图保留原始透明度，数值限制在可显示范围内。接入渲染器时，请从 **`geometry.npz`** 读取完整预测值，用 `alpha` 遮掉背景。
+
+<details>
+<summary>数组形状、单位与 NumPy 读取示例</summary>
 
 | 数组 | 形状 | 含义 |
 | --- | --- | --- |
-| `normal` | 3 × H × W | 相机空间 XYZ 着色法线。接入渲染器前要转换到所用坐标系 |
+| `normal` | 3 × H × W | 相机空间 XYZ 着色法线 |
 | `height` | 1 × H × W | 相对可见最低点的归一化高度，通常在 0 到 1 之间 |
 | `scale_ratio` | 标量 | 预测高度跨度与前景包围盒长边之比 |
-| `span_px` | 标量 | 比例乘以 Alpha ≥ 128 的包围盒长边，首尾像素都计入 |
-| `elevation_px` | 1 × H × W | `height × span_px`，单位为原图像素 |
+| `span_px` | 标量 | 以原图像素为单位的高度跨度 |
+| `elevation_px` | 1 × H × W | `height × span_px` |
 | `alpha` | H × W | 原图 uint8 透明度，其余数组均为 float32 |
 
-请按原图透明度遮掉背景。场景中的世界高度等于放置高度加上 `elevation_px` 乘以每个原图像素的世界长度。模型训练使用俯角 30° 的正交合成视图，无法从单张图确定背面、绝对尺度或原画中已经画入的光照。细杆、半透明边缘和特殊视角需要人工检查。
+```python
+import numpy as np
 
-## 无权重自检
+with np.load("outputs/windmill/geometry.npz") as maps:
+    foreground = maps["alpha"] >= 128
+    z = maps["elevation_px"][0]
+    print("Mean foreground elevation in pixels", z[foreground].mean())
+```
+
+把 `elevation_px` 乘以每个原图像素对应的世界长度，再加上物体的放置高度，即可得到世界高度。着色前，请将法线转换到渲染器使用的坐标系。
+
+</details>
+
+## 生产管线
+
+![教堂精灵图和缓存的几何贴图用于渲染同一场景的正午与夜景。](docs/production-pipeline.png)
+
+渲染器让精灵图的缓存几何与三维物体一起参与深度测试。切换光照时可以复用同一份 G-buffer。移动物体后只需重新渲染，无需再次运行模型。
+
+## 模型架构
+
+![风车原画经过 RGB 编码器和单步 Transformer，得到法线、相对高度和尺度。](docs/model-architecture.png)
+
+模型一次前向计算即可预测法线、相对高度和尺度比例。将比例乘以前景包围盒长边，就得到以原图像素为单位的高度跨度。计算包围盒时取 Alpha ≥ 128 的像素，首尾像素都计入长度。
+
+### 适用范围
+
+模型使用俯角 30° 的正交合成视图训练。单张图无法确定背面、绝对尺度或原画中已经画入的光照。细杆、半透明边缘和特殊视角需要人工检查。
+
+<details>
+<summary>不下载权重，检查模型结构并运行测试</summary>
 
 ```bash
 python -m isolift.model
 python -m unittest discover -s tests -v
 ```
 
-第一条命令在 meta 设备上构造完整网络，参数总数应为 4,010,941,509。测试还会执行一个随机初始化的小网络，核验输出与目录跑批。
+第一条命令在 PyTorch meta 设备上构造完整网络，参数总数应为 4,010,941,509。测试还会运行随机初始化的小网络，核验输出和目录跑批。
+
+</details>
 
 ## 许可证
 
-代码和独立发布的模型权重均使用 [Apache-2.0](LICENSE)。上游模型为 Black Forest Labs 的 [FLUX.2 Klein Base 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B)。上游声明和改动说明见 [NOTICE](NOTICE)。
+代码和 H1 模型权重均使用 [Apache-2.0](LICENSE)。IsoLift 基于 Black Forest Labs 的 [FLUX.2 Klein Base 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) 改造，使用了 [Diffusers](https://github.com/huggingface/diffusers)。上游声明和改动说明见 [NOTICE](NOTICE)。
