@@ -1,0 +1,17 @@
+IsoLift
+Copyright 2026 IsoLift contributors
+
+IsoLift adapts FLUX.2 [klein] Base 4B by Black Forest Labs for single-pass
+sprite geometry prediction. The original model is licensed under Apache-2.0.
+https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B
+
+Changes include aligned geometry queries, spatial RGBA modulation, a scale
+token, separate normal and height heads, and fine-tuned geometry decoders.
+The inference package stores the required parameters and latent statistics
+in a single safetensors file and supports layer-wise CPU offloading.
+
+The implementation uses FLUX.2 components from Hugging Face Diffusers.
+transformer_flux2.py attribution:
+Copyright 2025 Black Forest Labs, The HuggingFace Team and The InstantX Team.
+All rights reserved. Licensed under Apache-2.0.
+https://github.com/huggingface/diffusers

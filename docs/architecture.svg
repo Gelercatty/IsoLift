@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
+  <title id="title">IsoLift H1 · One-step geometry prediction</title>
+  <desc id="desc">Geometry and RGB interact in all 25 blocks. Both latent heads project all 2048 spatial states before selecting their respective halves. isolift/model.py · IsoLift.forward · GeometryTransformer.forward</desc>
+<rect x="0" y="0" width="1920" height="1200" rx="0" fill="white" stroke="none" stroke-width="1.6"/>
+<g id="heading">
+<text x="40" y="65" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="48" font-weight="700" text-anchor="start" fill="#142f42">IsoLift</text>
+<path d="M205 29V69" fill="none" stroke="#b8cbd3" stroke-width="2" stroke-linejoin="round"/>
+<text x="234" y="63" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" text-anchor="start" fill="#142f42">One-step geometry prediction</text>
+<text x="1880" y="44" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="end" fill="#142f42">H1    /    Step 28,921     •     FLUX.2 Klein Base 4B</text>
+<text x="1880" y="74" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" text-anchor="end" fill="#445f71">Width 3,072    ·    24 heads × 128    ·    Fixed t = 0.5</text>
+<path d="M40 98H1880" fill="none" stroke="#b8cbd3" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="40" y="140" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#007767">01</text>
+<text x="86" y="140" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#142f42">Input and aligned queries</text>
+<text x="830" y="140" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#007767">02</text>
+<text x="876" y="140" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#142f42">Dual-stream blocks × 5</text>
+<text x="1370" y="140" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#007767">03</text>
+<text x="1416" y="140" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#142f42">Single-stream blocks × 20</text>
+</g>
+<g id="rgb-encoder">
+<rect x="95" y="230" width="82" height="82" rx="5" fill="#f3f7f9" stroke="#506b7a" stroke-width="2"/>
+<rect x="84" y="240" width="82" height="82" rx="5" fill="#eaf4ff" stroke="#225e96" stroke-width="2"/>
+<rect x="73" y="250" width="82" height="82" rx="5" fill="#e4f6f1" stroke="#007767" stroke-width="2"/>
+<rect x="62" y="260" width="82" height="82" rx="5" fill="#fff1f4" stroke="#a04059" stroke-width="2"/>
+<path d="M82.5 260v82M62 280.5h82" fill="none" stroke="#a04059" stroke-width="1" stroke-linejoin="round"/>
+<path d="M103 260v82M62 301h82" fill="none" stroke="#a04059" stroke-width="1" stroke-linejoin="round"/>
+<path d="M123.5 260v82M62 321.5h82" fill="none" stroke="#a04059" stroke-width="1" stroke-linejoin="round"/>
+<text x="118" y="383" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#142f42">RGBA</text>
+<text x="118" y="412" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" text-anchor="middle" fill="#445f71">4 × 512 × 512</text>
+<path d="M177 293H230" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(230 293) rotate(0)" fill="#506b7a"/>
+<text x="202" y="277" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#225e96">RGB</text>
+<rect x="230" y="199" width="250" height="188" rx="9" fill="#eaf4ff" stroke="#91b6d5" stroke-width="1.6"/>
+<text x="355" y="235" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#225e96">Frozen RGB encoder</text>
+<text x="355" y="268" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" text-anchor="middle" fill="#445f71">Mean · 2 × 2 packing</text>
+<text x="355" y="297" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" text-anchor="middle" fill="#445f71">Channel normalization</text>
+<path d="M250 317H460" fill="none" stroke="#afc9de" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="355" y="357" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#225e96">f   ·   1,024 × 128</text>
+<path d="M480 295H510V205M510 295V475" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M510 205H540" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(540 205) rotate(0)" fill="#506b7a"/>
+<path d="M510 295H540" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(540 295) rotate(0)" fill="#506b7a"/>
+<path d="M510 475H540" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(540 475) rotate(0)" fill="#506b7a"/>
+<circle cx="510" cy="295" r="4.4" fill="#506b7a"/>
+<text x="355" y="436" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#445f71">P is shared</text>
+<text x="355" y="464" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">Pₙ and Pₕ are separate</text>
+</g>
+<g id="token-initialization">
+<rect x="540" y="169" width="246" height="72" rx="9" fill="#f1effc" stroke="#5745a5" stroke-width="1.6"/>
+<text x="663" y="202" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#5745a5">Normals N  × 1,024</text>
+<text x="663" y="228" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">P f  +  Pₙ f</text>
+<rect x="540" y="259" width="246" height="72" rx="9" fill="#e4f6f1" stroke="#007767" stroke-width="1.6"/>
+<text x="663" y="292" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#007767">Height H  × 1,024</text>
+<text x="663" y="318" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">P f  +  Pₕ f</text>
+<rect x="540" y="349" width="246" height="72" rx="9" fill="#fff3da" stroke="#a45b04" stroke-width="1.6"/>
+<text x="663" y="382" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#a45b04">Scale S  × 1</text>
+<text x="663" y="408" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">Learned vector</text>
+<rect x="540" y="439" width="246" height="72" rx="9" fill="#eaf4ff" stroke="#225e96" stroke-width="1.6"/>
+<text x="663" y="472" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#225e96">Context R  × 1,024</text>
+<text x="663" y="498" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">Separate RGB projection</text>
+<path d="M786 205H807V385H786" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M786 295H830" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(830 295) rotate(0)" fill="#506b7a"/>
+<circle cx="807" cy="295" r="4.4" fill="#506b7a"/>
+<path d="M786 475H830" fill="none" stroke="#225e96" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(830 475) rotate(0)" fill="#225e96"/>
+</g>
+<g id="dual-stream">
+<rect x="830" y="165" width="490" height="363" rx="12" fill="#f3f7f9" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="1075" y="202" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">Separate parameters per stream</text>
+<rect x="847" y="254" width="157" height="82" rx="9" fill="white" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="925.5" y="292" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">Geometry</text>
+<text x="925.5" y="318" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">N  H  S  ·  2,049</text>
+<rect x="847" y="437" width="157" height="76" rx="9" fill="#eaf4ff" stroke="#91b6d5" stroke-width="1.6"/>
+<text x="925.5" y="472" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#225e96">RGB</text>
+<text x="925.5" y="498" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">R  ·  1,024</text>
+<rect x="1035" y="237" width="251" height="276" rx="9" fill="white" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="1160" y="277" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#142f42">Per-stream Q, K, V</text>
+<text x="1160" y="307" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="500" text-anchor="middle" fill="#445f71">Concat · RoPE on Q, K</text>
+<rect x="1050" y="326" width="221" height="83" rx="9" fill="#142f42" stroke="none" stroke-width="1.6"/>
+<text x="1160" y="359" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">Joint attention</text>
+<text x="1160" y="389" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" text-anchor="middle" fill="white">3,073 tokens</text>
+<text x="1160" y="449" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#142f42">Split by stream</text>
+<text x="1160" y="480" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="500" text-anchor="middle" fill="#445f71">Residuals and FFNs</text>
+<path d="M1004 295H1035" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1035 295) rotate(0)" fill="#506b7a"/>
+<path d="M1004 475H1035" fill="none" stroke="#225e96" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1035 475) rotate(0)" fill="#225e96"/>
+<path d="M1286 375H1338" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1338 375) rotate(0)" fill="#506b7a"/>
+<rect x="1338" y="352" width="47" height="46" rx="23" fill="white" stroke="#506b7a" stroke-width="2"/>
+<text x="1361.5" y="382" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#142f42">∥</text>
+<text x="1361" y="336" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#445f71">Concat</text>
+<path d="M1385 375H1404" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1404 375) rotate(0)" fill="#506b7a"/>
+</g>
+<g id="single-stream">
+<rect x="1404" y="165" width="476" height="363" rx="12" fill="#f3f7f9" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="1642" y="202" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">One shared sequence</text>
+<rect x="1424" y="225" width="436" height="58" rx="9" fill="white" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="1642" y="261" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#142f42">AdaLN   ·   3,073 × 3,072</text>
+<path d="M1642 283V310" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1642 310) rotate(90)" fill="#506b7a"/>
+<rect x="1424" y="310" width="436" height="57" rx="9" fill="#142f42" stroke="none" stroke-width="1.6"/>
+<text x="1642" y="346" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">Self-attention (RoPE) ∥ MLP</text>
+<path d="M1642 367V394" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1642 394) rotate(90)" fill="#506b7a"/>
+<text x="1642" y="417" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#142f42">Joint projection and gated residual</text>
+<text x="1462" y="479" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#142f42">X =</text>
+<rect x="1495" y="452" width="103" height="40" rx="4" fill="#5745a5" stroke="none" stroke-width="1.6"/>
+<text x="1546.5" y="479" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">N</text>
+<rect x="1602" y="452" width="103" height="40" rx="4" fill="#007767" stroke="none" stroke-width="1.6"/>
+<text x="1653.5" y="479" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">H</text>
+<rect x="1709" y="452" width="34" height="40" rx="4" fill="#a45b04" stroke="none" stroke-width="1.6"/>
+<text x="1726" y="479" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">S</text>
+<rect x="1747" y="452" width="103" height="40" rx="4" fill="#225e96" stroke="none" stroke-width="1.6"/>
+<text x="1798.5" y="479" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">R</text>
+</g>
+<g id="spatial-conditioning">
+<path d="M118 428V605H230" fill="none" stroke="#a04059" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(230 605) rotate(0)" fill="#a04059"/>
+<text x="168" y="589" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#a04059">RGBA</text>
+<rect x="230" y="564" width="250" height="82" rx="9" fill="#fff1f4" stroke="#cd8c9c" stroke-width="1.6"/>
+<text x="355" y="602" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#a04059">16 × 16 patches</text>
+<text x="355" y="628" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">1,024 × (4 × 16²)</text>
+<path d="M480 605H540" fill="none" stroke="#a04059" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(540 605) rotate(0)" fill="#a04059"/>
+<rect x="540" y="564" width="246" height="82" rx="9" fill="#fff1f4" stroke="#cd8c9c" stroke-width="1.6"/>
+<text x="663" y="602" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#a04059">MLP  ·  SiLU</text>
+<text x="663" y="628" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">1,024 → 128 → 128</text>
+<path d="M786 605H830" fill="none" stroke="#a04059" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(830 605) rotate(0)" fill="#a04059"/>
+<rect x="830" y="564" width="1050" height="82" rx="9" fill="#fff1f4" stroke="#cd8c9c" stroke-width="1.6"/>
+<text x="1075" y="598" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#a04059">Dual spatial AdaLN  ·  two norms</text>
+<text x="1642" y="598" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#a04059">Single spatial AdaLN  ·  one norm</text>
+<path d="M1075 564V528" fill="none" stroke="#a04059" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1075 528) rotate(-90)" fill="#a04059"/>
+<path d="M1642 564V528" fill="none" stroke="#a04059" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1642 528) rotate(-90)" fill="#a04059"/>
+<text x="1355" y="630" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" text-anchor="middle" fill="#445f71">Local shifts and scales affect N and H only. Gates depend on the time embedding alone.</text>
+</g>
+<path d="M40 675H1880" fill="none" stroke="#b8cbd3" stroke-width="1.6" stroke-linejoin="round"/>
+<g id="readout-header">
+<text x="40" y="723" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#007767">04</text>
+<text x="86" y="723" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#142f42">Geometry readout from X</text>
+<text x="1880" y="722" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" text-anchor="end" fill="#445f71">Slices use zero-based, end-exclusive token indices. Batch dimension omitted.</text>
+</g>
+<g id="latent-readout">
+<rect x="40" y="757" width="270" height="184" rx="9" fill="#f3f7f9" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="175" y="799" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">Spatial states [N, H]</text>
+<text x="175" y="839" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#142f42">X[0:2048]</text>
+<text x="175" y="873" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" text-anchor="middle" fill="#445f71">2,048 × 3,072</text>
+<rect x="70" y="897" width="103" height="12" rx="3" fill="#5745a5" stroke="none" stroke-width="1.6"/>
+<rect x="177" y="897" width="103" height="12" rx="3" fill="#007767" stroke="none" stroke-width="1.6"/>
+<path d="M310 849H336M336 800V898" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="336" cy="849" r="4.4" fill="#506b7a"/>
+<path d="M336 800H364" fill="none" stroke="#5745a5" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(364 800) rotate(0)" fill="#5745a5"/>
+<rect x="364" y="759" width="300" height="82" rx="9" fill="#f1effc" stroke="#5745a5" stroke-width="1.6"/>
+<text x="514" y="797" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#5745a5">Normal projection</text>
+<text x="514" y="823" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">AdaLN(t)  ·  3,072 → 128</text>
+<path d="M664 800H704" fill="none" stroke="#5745a5" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(704 800) rotate(0)" fill="#5745a5"/>
+<rect x="704" y="759" width="213" height="82" rx="9" fill="#f1effc" stroke="#5745a5" stroke-width="1.6"/>
+<text x="810.5" y="797" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#5745a5">[0:1024]</text>
+<text x="810.5" y="823" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">1,024 × 128</text>
+<path d="M917 800H957" fill="none" stroke="#5745a5" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(957 800) rotate(0)" fill="#5745a5"/>
+<rect x="957" y="759" width="275" height="82" rx="9" fill="#f1effc" stroke="#5745a5" stroke-width="1.6"/>
+<text x="1094.5" y="797" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#5745a5">Denormalize · unpack</text>
+<text x="1094.5" y="823" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">128 × 32² → 32 × 64²</text>
+<path d="M1232 800H1272" fill="none" stroke="#5745a5" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1272 800) rotate(0)" fill="#5745a5"/>
+<rect x="1272" y="759" width="265" height="82" rx="9" fill="#f1effc" stroke="#5745a5" stroke-width="1.6"/>
+<text x="1404.5" y="797" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#5745a5">Normal decoder</text>
+<text x="1404.5" y="823" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">L2 normalize per pixel</text>
+<path d="M1537 800H1580" fill="none" stroke="#5745a5" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1580 800) rotate(0)" fill="#5745a5"/>
+<rect x="1580" y="759" width="300" height="82" rx="9" fill="#f1effc" stroke="#5745a5" stroke-width="1.6"/>
+<text x="1730" y="797" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#5745a5">normal</text>
+<text x="1730" y="823" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">3 × 512 × 512</text>
+<path d="M336 898H364" fill="none" stroke="#007767" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(364 898) rotate(0)" fill="#007767"/>
+<rect x="364" y="857" width="300" height="82" rx="9" fill="#e4f6f1" stroke="#007767" stroke-width="1.6"/>
+<text x="514" y="895" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#007767">Height projection</text>
+<text x="514" y="921" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">AdaLN(t)  ·  3,072 → 128</text>
+<path d="M664 898H704" fill="none" stroke="#007767" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(704 898) rotate(0)" fill="#007767"/>
+<rect x="704" y="857" width="213" height="82" rx="9" fill="#e4f6f1" stroke="#007767" stroke-width="1.6"/>
+<text x="810.5" y="895" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#007767">[1024:2048]</text>
+<text x="810.5" y="921" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">1,024 × 128</text>
+<path d="M917 898H957" fill="none" stroke="#007767" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(957 898) rotate(0)" fill="#007767"/>
+<rect x="957" y="857" width="275" height="82" rx="9" fill="#e4f6f1" stroke="#007767" stroke-width="1.6"/>
+<text x="1094.5" y="895" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#007767">Denormalize · unpack</text>
+<text x="1094.5" y="921" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">128 × 32² → 32 × 64²</text>
+<path d="M1232 898H1272" fill="none" stroke="#007767" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1272 898) rotate(0)" fill="#007767"/>
+<rect x="1272" y="857" width="265" height="82" rx="9" fill="#e4f6f1" stroke="#007767" stroke-width="1.6"/>
+<text x="1404.5" y="895" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#007767">Height decoder</text>
+<text x="1404.5" y="921" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">H1 inverse · no clip</text>
+<path d="M1537 898H1580" fill="none" stroke="#007767" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1580 898) rotate(0)" fill="#007767"/>
+<rect x="1580" y="857" width="300" height="82" rx="9" fill="#e4f6f1" stroke="#007767" stroke-width="1.6"/>
+<text x="1730" y="895" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#007767">height  (Ĥ)</text>
+<text x="1730" y="921" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">1 × 512 × 512</text>
+</g>
+<g id="scale-and-height">
+<rect x="40" y="961" width="270" height="78" rx="9" fill="#fff3da" stroke="#a45b04" stroke-width="1.6"/>
+<text x="175" y="997" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#a45b04">Scale state S</text>
+<text x="175" y="1023" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">X[2048]</text>
+<path d="M310 1000H364" fill="none" stroke="#a45b04" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(364 1000) rotate(0)" fill="#a45b04"/>
+<rect x="364" y="961" width="300" height="78" rx="9" fill="#fff3da" stroke="#a45b04" stroke-width="1.6"/>
+<text x="514" y="997" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#a45b04">Scale head</text>
+<text x="514" y="1023" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">LN → Linear → Softplus</text>
+<path d="M664 1000H704" fill="none" stroke="#a45b04" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(704 1000) rotate(0)" fill="#a45b04"/>
+<rect x="704" y="961" width="213" height="78" rx="9" fill="#fff3da" stroke="#a45b04" stroke-width="1.6"/>
+<text x="810.5" y="997" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#a45b04">scale_ratio</text>
+<text x="810.5" y="1023" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">Ratio ρ</text>
+<rect x="40" y="1059" width="270" height="78" rx="9" fill="#f3f7f9" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="175" y="1095" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">Source alpha</text>
+<text x="175" y="1121" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">8-bit   ·   α ≥ 128</text>
+<path d="M310 1098H364" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(364 1098) rotate(0)" fill="#506b7a"/>
+<rect x="364" y="1059" width="300" height="78" rx="9" fill="#f3f7f9" stroke="#b8cbd3" stroke-width="1.6"/>
+<text x="514" y="1095" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">Foreground box</text>
+<text x="514" y="1121" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">Longer side L, inclusive</text>
+<path d="M664 1098H1030V1049" fill="none" stroke="#506b7a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1030 1049) rotate(-90)" fill="#506b7a"/>
+<path d="M917 1000H957" fill="none" stroke="#a45b04" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(957 1000) rotate(0)" fill="#a45b04"/>
+<rect x="957" y="951" width="275" height="98" rx="9" fill="#fff3da" stroke="#a45b04" stroke-width="1.6"/>
+<text x="1094.5" y="997" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#a45b04">span_px</text>
+<text x="1094.5" y="1023" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="500" text-anchor="middle" fill="#445f71">Span  L × ρ</text>
+<path d="M1232 1000H1460V1050H1580" fill="none" stroke="#a45b04" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1580 1050) rotate(0)" fill="#a45b04"/>
+<path d="M1730 939V988" fill="none" stroke="#007767" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1730 988) rotate(90)" fill="#007767"/>
+<rect x="1580" y="988" width="300" height="124" rx="9" fill="#142f42" stroke="none" stroke-width="1.6"/>
+<text x="1730" y="1025" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="white">elevation_px</text>
+<text x="1730" y="1061" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="white">Ẑ = Ĥ × L × ρ</text>
+<text x="1730" y="1092" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="500" text-anchor="middle" fill="white">Relative height · source px</text>
+<text x="1110" y="1132" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#007767">H1 inverse    Ĥ = ((raw + 1) / 2 − 0.02) / 0.96</text>
+</g>
+<g id="footnote">
+<path d="M40 1154H1880" fill="none" stroke="#b8cbd3" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="40" y="1185" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#225e96">RGB context X[2049:3073] participates in all 25 blocks and has no output head.</text>
+<text x="1880" y="1185" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="500" text-anchor="end" fill="#445f71">isolift/model.py     /     GeometryTransformer.forward     /     IsoLift.forward</text>
+</g>
+</svg>
