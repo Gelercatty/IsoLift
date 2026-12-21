@@ -2,9 +2,21 @@
 
 **Lifting Hand-Drawn Isometric Sprites into Relightable Game Assets**
 
-[中文说明](README.zh-CN.md) · [Architecture](docs/architecture.svg) · [Memory tests](docs/validation.md)
+[中文说明](README.zh-CN.md) · [Production pipeline](#production-pipeline) · [Model architecture](#model-architecture) · [Memory tests](docs/validation.md)
 
 IsoLift takes a transparent sprite and predicts a shading normal and a height for each visible pixel in a single forward pass. A renderer can reuse this geometry to change the lighting while keeping the original artwork aligned with the pixel grid.
+
+## Production pipeline
+
+![A church sprite and its cached maps feed a shared depth test and G-buffer for noon and night lighting.](docs/production-pipeline.png)
+
+Run IsoLift once per sprite. At runtime, the renderer reuses the original artwork and cached geometry as you move objects or change the lighting.
+
+## Model architecture
+
+![A windmill sprite passes through the RGB encoder and one-step transformer to predict normals, height and scale.](docs/model-architecture.png)
+
+The model predicts normals, relative height and scale in one pass. Multiplying the predicted scale ratio by the longer side of the foreground bounding box gives the height span in source pixels. [View the detailed architecture](docs/architecture.svg).
 
 ## Quick start
 
@@ -77,8 +89,6 @@ python -m unittest discover -s tests -v
 ```
 
 The first command constructs the 4,010,941,509-parameter network on the PyTorch meta device. The tests also execute a small randomly initialized model and check batch processing.
-
-![One-step geometry prediction with aligned queries and spatial modulation](docs/architecture.svg)
 
 ## License
 

@@ -1,8 +1,20 @@
 # IsoLift
 
-[English](README.md) · [网络结构](docs/architecture.svg) · [显存和数值验证](docs/validation.md)
+[English](README.md) · [生产管线](#生产管线) · [模型架构](#模型架构) · [显存和数值验证](docs/validation.md)
 
 IsoLift 从单张等距视角 RGBA 精灵图预测可见表面的相机空间法线和相对高度。渲染器可以保留原画的颜色、透明度和像素位置，在运行时调整光照。
+
+## 生产管线
+
+![教堂原画和缓存贴图经过共享深度测试，写入场景 G-buffer，在正午和夜晚两种光照下渲染。](docs/production-pipeline.png)
+
+每张精灵图只需离线推理一次。运行时，渲染器复用原画和缓存的几何贴图，移动物体或改变光照都无需重新推理。
+
+## 模型架构
+
+![风车原画经过 RGB 编码器和单步 Transformer，得到法线、相对高度和尺度。](docs/model-architecture.png)
+
+模型一次前向计算就能预测法线、相对高度和尺度。将尺度头预测的比例乘以前景包围盒长边，就能得到以原图像素为单位的高度跨度。[查看详细架构图](docs/architecture.svg)。
 
 ## 安装
 
