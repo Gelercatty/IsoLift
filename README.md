@@ -31,6 +31,12 @@ The **H1 weights** were trained with a fixed **orthographic camera** at **45° a
 
 The view is already drawn into the sprite. IsoLift takes no camera parameters and does not correct perspective. Perspective views, top-down views and other elevations, including the 35.26° of a true isometric projection, can produce unreliable normals and heights.
 
+## Production pipeline
+
+![A church sprite and cached geometry feed the same scene at noon and at night.](docs/production-pipeline.png)
+
+The renderer combines cached sprite geometry with 3D objects in a shared depth test. It can reuse the resulting G-buffer under different lights. Moving an object requires a new render but no new model inference.
+
 ## Quick start
 
 ### 1. Install
@@ -154,12 +160,6 @@ with np.load("outputs/windmill/geometry.npz") as maps:
 Multiply `elevation_px` by world units per source pixel and add the placement height of the instance. Transform the normals into your renderer's coordinate system before shading.
 
 </details>
-
-## Production pipeline
-
-![A church sprite and cached geometry feed the same scene at noon and at night.](docs/production-pipeline.png)
-
-The renderer combines cached sprite geometry with 3D objects in a shared depth test. It can reuse the resulting G-buffer under different lights. Moving an object requires a new render but no new model inference.
 
 ## Model architecture
 
