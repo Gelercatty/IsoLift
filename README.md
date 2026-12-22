@@ -1,9 +1,13 @@
 <p align="center">
-  <a href="https://gelercatty.github.io/IsoLift/?lang=en"><img src="docs/teaser.png" width="100%" alt="IsoLift — Play Lamplighter on two islands lit by four lanterns"></a>
+  <a href="https://gelercatty.github.io/IsoLift/?lang=en"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/teaser.png">
+    <img src="docs/teaser.webp" width="100%" alt="IsoLift — 2D sprite sorting on the left and predicted height and normals on the right. Play Lamplighter.">
+  </picture></a>
 </p>
 
 <p align="center">
-  <strong>Lifting Hand-Drawn Isometric Sprites into Relightable Game Assets</strong>
+  <strong>Lifting Hand-Drawn Isometric Sprites into Relightable Game Assets</strong><br>
+  <sub>Left · 2D sprite sorting &nbsp; / &nbsp; Right · IsoLift height and normals</sub>
 </p>
 
 <p align="center">

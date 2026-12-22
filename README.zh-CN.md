@@ -1,9 +1,13 @@
 <p align="center">
-  <a href="https://gelercatty.github.io/IsoLift/"><img src="docs/teaser.png" width="100%" alt="IsoLift · 四盏路灯照亮双岛，点击试玩《双岛点灯人》"></a>
+  <a href="https://gelercatty.github.io/IsoLift/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/teaser.png">
+    <img src="docs/teaser.webp" width="100%" alt="IsoLift · 左侧使用 2D 排序，右侧使用预测的高度和法线。点击试玩《双岛点灯人》。">
+  </picture></a>
 </p>
 
 <p align="center">
-  <strong>让手绘等距精灵随游戏中的光照变化</strong>
+  <strong>让手绘等距精灵随游戏中的光照变化</strong><br>
+  <sub>左侧为 2D 排序 &nbsp; / &nbsp; 右侧使用 IsoLift 预测的高度和法线</sub>
 </p>
 
 <p align="center">
