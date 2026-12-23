@@ -56145,7 +56145,13 @@ function paint(){
 // For the side view, stand each image upright about its layout pivot, keeping its
 // projection exact in the original orthographic view. The actual H1 surface can
 // be orbited separately in the Relief view.
-const orbitSeconds=4.3;
+const orbitMotion=4.3,sideHold=.8,orbitSeconds=orbitMotion+sideHold;
+function orbitTime(t){
+ // The original 3.3 s path reaches its side view at 2.6 s, just before returning.
+ const sideAt=orbitMotion*2.6/3.3;
+ if(t>=sideAt && t<sideAt+sideHold)return 2.6;
+ return (t<sideAt?t:t-sideHold)*3.3/orbitMotion;
+}
 function makeShow(town=false){
  const entries=[
   ['church','红顶教堂','Chapel'],['cafe','咖啡厅','Cafe'],['lodge','外梯木屋','Lodge'],['biz01','藤蔓屋','Ivy house'],
@@ -56305,8 +56311,7 @@ function makeShow(town=false){
    const view=mode<0?t<orbitSeconds?0:1:mode;
    renderer.autoClear=true;renderer.render(sky,lightCam);renderer.autoClear=false;
    if(view===0){
-     // Stretch the original 3.3-second camera path without adding a hold.
-     const u=mode<0?t*3.3/orbitSeconds:t;
+     const u=mode<0?orbitTime(t):t;
      const d=mode<0?smooth((u-.1)/2.75):1;
      const sweep=mode<0?(.99*smooth((u-.13)/1.7)+.57*smooth((u-1.7)/.9)-.68*smooth((u-2.6)/.75)):.94;
      const a=-sweep+rotation;
@@ -56866,7 +56871,7 @@ function makeShow(town=false){
    $('compare').onchange=$('split').oninput=toggleCompare;
    angle.oninput=()=>{altitude=30;$('loop').checked=false};
    $('loop').onchange=()=>{altitude=30;loopStart=sim};
-   set('again',reset);set('continue',resume);set('rewind',()=>begin(count===lamps.length));set('skip',()=>{showTime=9;show.set(1)});
+   set('again',reset);set('continue',resume);set('rewind',()=>begin(count===lamps.length));set('skip',()=>{showTime=exploreAt;show.set(1)});
    new ResizeObserver(resize).observe(stage);
    if('IntersectionObserver'in window)new IntersectionObserver(rows=>{visible=rows[0].isIntersecting;last=0}).observe(stage)
  }
@@ -56882,9 +56887,10 @@ function makeShow(town=false){
    $('hud').hidden=$('marks').hidden=false;$('finale').hidden=true;canvas.style.cursor='crosshair';cameraStep(1);
    stage.focus({preventScroll:true})
  }
+ const layersAt=1.6+orbitSeconds,exploreAt=layersAt+2.5;
  let startView,completed=false,sceneStart;
  function begin(win){
-   completed=win;phase='cinema';showTime=reduced?9:0;finishAt=Infinity;stopKeys();motion.stop();guide=null;FX.guide.value.w=0;
+   completed=win;phase='cinema';showTime=reduced?exploreAt:0;finishAt=Infinity;stopKeys();motion.stop();guide=null;FX.guide.value.w=0;
    startView=[area.x,area.y,area.z];panel(false);
    $('compare').checked=false;toggleCompare();$('hud').hidden=$('marks').hidden=true;$('finale').hidden=false;
    $('endBox').hidden=true;$('skip').hidden=false;
@@ -56925,11 +56931,10 @@ function makeShow(town=false){
    if(t>1.6&&phase==='cinema'){
      phase='orbit';finaleText()
    }
-   const layersAt=1.6+orbitSeconds;
    if(t>=layersAt&&phase==='orbit'){
      phase='layers';finaleText();notes([392,523.25,659.25,987.77],.18,.05)
    }
-   if(t>=layersAt+2.5&&phase==='layers'){
+   if(t>=exploreAt&&phase==='layers'){
      phase='explore';$('endBox').hidden=false;$('skip').hidden=true;
      $('views').replaceChildren();
      const sync=i=>{selectedView=i;show.set(i);finaleText()};
