@@ -87,7 +87,7 @@
     loading('loading');
     paused = null;
     setTour(false);
-    const url = new URL('./game.html?v=b4ba693162e6', location.href);
+    const url = new URL('./game.html?v=71c4d584afac', location.href);
     url.searchParams.set('paper', '1');
     url.searchParams.set('lang', lang);
     if (params.get('town') === '2') url.searchParams.set('town', '2');

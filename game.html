@@ -56145,7 +56145,7 @@ function paint(){
 // For the side view, stand each image upright about its layout pivot, keeping its
 // projection exact in the original orthographic view. The actual H1 surface can
 // be orbited separately in the Relief view.
-const orbitMotion=4.3,sideHold=.8,orbitSeconds=orbitMotion+sideHold;
+const orbitMotion=4.3,sideHold=.5,orbitSeconds=orbitMotion+sideHold;
 function orbitTime(t){
  // The original 3.3 s path reaches its side view at 2.6 s, just before returning.
  const sideAt=orbitMotion*2.6/3.3;
